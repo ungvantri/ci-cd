@@ -50,7 +50,7 @@ flowchart LR
 | 8 | Deploy | Đăng ký task definition mới, cập nhật ECS service |
 | 9 | Xác minh | Chờ service ổn định, kiểm tra health, ghi kết quả |
 
-### 3.3. Thành phần và vai trò
+### 1.3. Thành phần và vai trò
 
 | Thành phần | Vai trò |
 |---|---|
