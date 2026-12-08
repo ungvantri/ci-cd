@@ -1,4 +1,4 @@
-# Thiết kế kiến trúc: CI/CD với GitHub Actions Self-Hosted Runner trên EC2
+# TASK 3. THIẾT KẾ KIẾN TRÚC : CI/CD VỚI GITHUB ACTIONS SEFT-HOSTED RUNNER TRÊN EC2
 
 ---
 
@@ -104,7 +104,7 @@ flowchart LR
 **`cicd-sg-ecs-app`** (gắn với ECS task)
 
 | Hướng | Giao thức/Cổng | Nguồn/Đích |
-|---|---|---|---|
+|---|---|---|
 | Inbound | TCP `<cổng ứng dụng>` (ví dụ 8080) | `<IP-của-tôi>/32` |
 | Outbound | TCP 443 | `0.0.0.0/0` |
 
