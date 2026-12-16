@@ -7,8 +7,8 @@
 | 6/12/2026 | 3. Thiết kế kiến trúc, chốt quy ước đặt tên và tag | 1.5 | `docs/tuan-1/design.md` |
 | 7/12/2026 | 4. Vẽ sơ đồ kiến trúc trên draw.io | 1.5 | `docs/tuan-1/architecture.png` |
 | 7/12/2026 | 5. Tạo repo GitHub, cấu trúc thư mục, `.gitignore` | 0.5 | Commit đầu tiên |
-| 8/12/2026 | 6. Tạo VPC, subnet, Internet Gateway, route table | 1.5 | `docs/evidence/` |
-| 9/12/2026 | 7. Tạo Security Group, S3 bucket, ECR repository, gắn tag | 1.5 | `docs/evidence/` |
+| 8/12/2026 | 6. Tạo VPC, subnet, Internet Gateway, route table | 1.5 | `docs/tuan-1/evidence/` |
+| 9/12/2026 | 7. Tạo Security Group, S3 bucket, ECR repository, gắn tag | 1.5 | `docs/tuan-1/evidence/` |
 
 ## 2. Kết quả đạt được
 
