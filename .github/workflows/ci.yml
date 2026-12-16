@@ -1,0 +1,46 @@
+name: CI
+on:
+  push:
+    branches:
+      - main
+
+env:
+  AWS_REGION: us-east-1
+  ECR_REPO: cicd-ecr-app
+
+jobs:
+  build:
+    runs-on: [self-hosted, linux, x64, aws-ec2]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: build code
+        run: docker build --target package ./app
+
+  test:
+    runs-on: [self-hosted, linux, x64, aws-ec2]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: test code
+        run: docker build --target test ./app
+
+  docker:
+    needs: [build, test]
+    runs-on: [self-hosted, linux, x64, aws-ec2]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Login to ECR
+        run: |
+          ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
+          aws ecr get-login-password --region $AWS_REGION | docker login --username AWS --password-stdin $ACCOUNT_ID.dkr.ecr.$AWS_REGION.amazonaws.com
+
+      - name: Build and push
+        run: |
+          ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
+          REGISTRY=$ACCOUNT_ID.dkr.ecr.$AWS_REGION.amazonaws.com
+          IMAGE=$REGISTRY/$ECR_REPO:${GITHUB_SHA::7}
+          docker build --target final -t $IMAGE ./app
+          docker push $IMAGE
+          docker logout $REGISTRY
