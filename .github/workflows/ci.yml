@@ -44,3 +44,7 @@ jobs:
           docker build --target final -t $IMAGE ./app
           docker push $IMAGE
           docker logout $REGISTRY
+
+      - name: Cleanup
+        if: always()
+        run: docker image prune -f || true

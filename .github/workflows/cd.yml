@@ -1,0 +1,43 @@
+name: CD
+
+on:
+  workflow_run:
+    workflows: ["CI"]
+    types:
+      - completed
+    branches:
+      - main
+
+env:
+  AWS_REGION: us-east-1
+  ECR_REPO: cicd-ecr-app
+  ECS_CLUSTER: cicd-ecs-cluster
+  ECS_SERVICE: cicd-ecs-service
+  ECS_TASK_FAMILY: cicd-ecs-task
+
+jobs:
+  deploy:
+    runs-on: [self-hosted, linux, x64, aws-ec2]
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+    steps:
+      - name: Deploy new version to ECS
+        env:
+          SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          set -e
+          NEW_TAG="${SHA::7}"
+          ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
+          IMAGE="$ACCOUNT_ID.dkr.ecr.$AWS_REGION.amazonaws.com/$ECR_REPO:$NEW_TAG"
+
+          aws ecs describe-task-definition --task-definition $ECS_TASK_FAMILY --query taskDefinition > taskdef.json
+          jq --arg IMG "$IMAGE" \
+            'del(.taskDefinitionArn,.revision,.status,.requiresAttributes,.compatibilities,.registeredAt,.registeredBy) | .containerDefinitions[0].image = $IMG' \
+            taskdef.json > new-taskdef.json
+          NEW_ARN=$(aws ecs register-task-definition --cli-input-json file://new-taskdef.json --query taskDefinition.taskDefinitionArn --output text)
+
+          aws ecs update-service --cluster $ECS_CLUSTER --service $ECS_SERVICE --task-definition $NEW_ARN
+          aws ecs wait services-stable --cluster $ECS_CLUSTER --services $ECS_SERVICE
+
+      - name: Cleanup
+        if: always()
+        run: rm -f taskdef.json new-taskdef.json
