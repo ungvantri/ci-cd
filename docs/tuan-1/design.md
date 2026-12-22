@@ -46,7 +46,7 @@ flowchart LR
 | 4 | Build + test | Runner build Docker image, chạy unit test |
 | 5 | Lấy credential | AWS CLI lấy credential tạm thời của LabRole qua IMDSv2 |
 | 6 | Push image | Đăng nhập ECR, đẩy image tag `<commit-sha>` |
-| 7 | Lưu artifact | Upload báo cáo test/log lên S3 |
+| 7 | Lưu artifact | Upload báo cáo test lên S3 |
 | 8 | Deploy | Đăng ký task definition mới, cập nhật ECS service |
 | 9 | Xác minh | Chờ service ổn định, kiểm tra health, ghi kết quả |
 
@@ -58,8 +58,8 @@ flowchart LR
 | EC2 runner | Thực thi job CI/CD | 
 | ECR | Lưu Docker image |
 | ECS Fargate | Chạy ứng dụng |
-| S3 | Lưu artifact, log build |
-| CloudWatch Logs | Log của ECS task và runner |
+| S3 | Lưu artifact |
+| CloudWatch Logs | Log của ECS task |
 | LabInstanceProfile/LabRole | Cấp quyền cho runner và ECS |
 
 ---
@@ -105,7 +105,7 @@ flowchart LR
 
 | Hướng | Giao thức/Cổng | Nguồn/Đích |
 |---|---|---|
-| Inbound | TCP `<cổng ứng dụng>` (ví dụ 8080) | `<IP-của-tôi>/32` |
+| Inbound | TCP 8080 | `<IP-của-tôi>/32` |
 | Outbound | TCP 443 | `0.0.0.0/0` |
 
 ### 3.3. IAM
@@ -191,7 +191,7 @@ Gắn trên **mọi tài nguyên hỗ trợ tag**:
 |---|---|
 | Lộ credential | Không lưu key; dùng instance profile; không commit `.pem`, `.tfstate`, `.tfvars` |
 | Đánh cắp credential qua IMDS | Bắt buộc IMDSv2; giữ hop limit 1 |
-| Code độc hại chạy trên runner | Repo private; bật yêu cầu phê duyệt workflow cho contributor ngoài; không chạy workflow từ fork |
+| Code độc hại chạy trên runner | Bật yêu cầu phê duyệt workflow cho contributor ngoài; không chạy workflow từ fork |
 | Mở cổng quản trị | Runner không có inbound; quản trị qua SSM |
 | S3 bị lộ | Block Public Access, mã hóa mặc định |
 | Image có lỗ hổng | Bật scan on push ở ECR |

@@ -2,7 +2,7 @@
 
 | Ngày | Công việc | Số giờ | Minh chứng |
 |---|---|---|---|
-| [20/12/2026] | 1. Cài Terraform, dùng terraform viết cấu hình hạ tầng cho ECS Fargate, CloudWatch log group | 2 | `infra/app` |
+| [20/12/2026] | 1. Cài Terraform, dùng terraform viết cấu hình hạ tầng cho ECS Fargate, CloudWatch | 2 | `infra/app/` |
 | [21/12/2026] | 2. Hoàn thiện workflow CD deploy lên ECS, chạy thử CI → CD, dọn workspace | 2 | `.github\workflows\ci.yml`, `.github\workflows\cd.yml`|
 | [22/12/2026] | 3. Giám sát: xem log ECS trên CloudWatch Logs | 0.5 | `docs/tuan-3/evidence/` |
 | [22/12/2026] | 4. Bảo mật runner: hạn chế workflow từ fork | 0.5 | `docs/tuan-3/evidence/` |
