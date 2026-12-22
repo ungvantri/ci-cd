@@ -4,7 +4,7 @@ variable "region" {
 }
 
 variable "owner" {
-  type        = string
+  type    = string
   default = "24110361"
 }
 
@@ -14,8 +14,8 @@ variable "name_prefix" {
 }
 
 variable "image_tag" {
-  type        = string
-  default     = "1e9b939"
+  type    = string
+  default = "cbc784e"
 }
 
 variable "app_port" {
