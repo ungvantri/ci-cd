@@ -14,6 +14,6 @@ class HealthControllerTest {
 
         Map<String, String> result = controller.health();
 
-        assertEquals("No", result.get("status"));
+        assertEquals("ok", result.get("status"));
     }
 }
