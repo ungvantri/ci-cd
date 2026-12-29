@@ -7,6 +7,7 @@ on:
 env:
   AWS_REGION: us-east-1
   ECR_REPO: cicd-ecr-app
+  S3_BUCKET: cicd-artifacts-24110361
 
 jobs:
   build:
@@ -23,7 +24,14 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: test code
-        run: docker build --target test ./app
+        run: docker build --target test -t app-test ./app
+
+      - name: Upload test report to S3
+        run: |
+          CID=$(docker create app-test)
+          docker cp $CID:/workspace/target/surefire-reports ./surefire-reports
+          docker rm $CID
+          aws s3 cp surefire-reports s3://$S3_BUCKET/artifacts/${GITHUB_SHA::7}/surefire-reports --recursive
 
   docker:
     needs: [build, test]
