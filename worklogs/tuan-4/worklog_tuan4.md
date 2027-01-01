@@ -5,7 +5,7 @@
 | [28/12/2026] | 1. Test tổng thể pipeline | 2 | `https://drive.google.com/file/d/1O4c_i6lkC3-TqteOfuqZanrc9gEVBPnq/view?usp=sharing` |
 | [29/12/2026] | 2. Lưu báo cáo test lên S3 trong pipeline | 0.5 | `docs/tuan-4/evidence/` |
 | [29/12/2026] | 3. Tối ưu chi phí và tổng hợp báo cáo chi phí | 0.5 | `docs/tuan-4/cost-optimize.md/`, `docs/tuan-4/cost-report.md/` |
-| [30/12/2026] | 4. Viết báo cáo cuối kỳ | 3 | `https://drive.google.com/file/d/12tcjDeEOHsGPQw9UziCVyfTGAcYlXxuT/view?usp=sharing` |
+| [30/12/2026] | 4. Viết báo cáo cuối kỳ | 3 | `https://drive.google.com/file/d/1uLe3fj7yfqr5JFZmS_hR0N0wF5NBJisI/view?usp=sharing` |
 | [31/12/2026] | 5. Quay và dựng video demo (tối đa 10 phút) | 1 | `https://drive.google.com/file/d/1O4c_i6lkC3-TqteOfuqZanrc9gEVBPnq/view?usp=sharing` |
 | [31/12/2026] | 6. Dọn dẹp tài nguyên, chụp minh chứng | 1 | `docs/tuan-4/evidence/` |
 
